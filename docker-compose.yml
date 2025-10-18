@@ -7,8 +7,8 @@ services:
       MYSQL_USER: tarefas_user
       MYSQL_PASSWORD: senha_forte_tarefas_db1590
       MYSQL_ROOT_PASSWORD: root
-    ports:
-      - "3306:3306"   # opcional expor
+    # ports:
+    #   - "3306:3306"   
     volumes:
       - dbdata:/var/lib/mysql
     healthcheck:

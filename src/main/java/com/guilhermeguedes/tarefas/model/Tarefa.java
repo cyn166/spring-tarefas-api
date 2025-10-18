@@ -3,6 +3,7 @@ package com.guilhermeguedes.tarefas.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonFormat;
 
 @Entity @Table(name = "tarefas")
 public class Tarefa {
@@ -17,6 +18,10 @@ public class Tarefa {
 
   @NotBlank
   private String responsavel;
+
+  @NotNull
+  @JsonFormat(pattern = "dd/MM/yyyy")
+  private LocalDate dataEntrega;
 
   // getters/setters
   public Long getId(){ return id; }
