@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8
+    container_name: mysql-tarefas
+    environment:
+      MYSQL_DATABASE: tarefasdb
+      MYSQL_USER: tarefas_user
+      MYSQL_PASSWORD: senha_forte_tarefas_db1590
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"   # opcional expor
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -u$$MYSQL_USER -p$$MYSQL_PASSWORD -h 127.0.0.1 --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: tarefas-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: tarefasdb
+      DB_USER: tarefas_user
+      DB_PASSWORD: senha_forte_tarefas_db1590
+    ports:
+      - "8080:8080"
+
+volumes:
+  dbdata:
